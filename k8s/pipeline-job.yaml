@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bank-pipeline
+  namespace: user-p-kwamookafor-ece
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pipeline
+          image: inseefrlab/onyxia-jupyter-pyspark:latest
+          command: ["bash", "-c"]
+          args:
+            - git clone https://github.com/OKAFORGD/bigdata_project.git &&
+              python bigdata_project/src/pipeline.py
+          envFrom:
+            - secretRef:
+                name: s3-credentials
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
