@@ -4,6 +4,7 @@ from pyspark.sql import SparkSession, functions as F
 BUCKET = "s3a://user-p-kwamookafor-ece"
 
 spark = (SparkSession.builder.appName("bank_pipeline")
+         .master("local[*]")
          .config("spark.hadoop.fs.s3a.endpoint", "https://" + os.environ["AWS_S3_ENDPOINT"])
          .config("spark.hadoop.fs.s3a.path.style.access", "true")
          .getOrCreate())
