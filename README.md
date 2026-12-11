@@ -33,3 +33,18 @@ Les étudiants et les retraités acceptent le plus. Les ouvriers, pourtant les p
 
 ## Dossiers
 `src/` code · `k8s/` déploiement · `evidence/` captures
+
+## Reproduire le projet
+Le bucket S3 est privé : chaque personne utilise le sien.
+1. Lancer un service Jupyter-pyspark sur Onyxia.
+2. Cloner le dépôt :
+
+        git clone https://github.com/OKAFORGD/bigdata_project.git
+        cd bigdata_project
+
+3. Télécharger bank-full.csv (UCI Bank Marketing) et le déposer dans son bucket :
+
+        aws s3 cp bank-full.csv s3://VOTRE-BUCKET/raw/ --endpoint-url https://$AWS_S3_ENDPOINT
+
+4. Dans src/pipeline.py, remplacer la valeur de BUCKET par "s3a://VOTRE-BUCKET".
+5. Lancer `python src/pipeline.py`. Résultat attendu : 45 211 lignes, étudiants 28,7 %.
